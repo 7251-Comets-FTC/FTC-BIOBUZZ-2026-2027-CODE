@@ -29,17 +29,18 @@ public class AngTeleOp3 extends LinearOpMode {
 
             double x = -gamepad1.left_stick_x;
             double y = gamepad1.left_stick_y * 1.1;
-            double rx = gamepad1.right_stick_x * -1;
+            double rx = gamepad1.right_stick_x;
             double slowdown = 1;
             double slowdown1 = 1;
             double throttle_control = 0.6;
 
             if (gamepad1.dpad_up) {
                 x = 1.0;
+
             }
 
             if (gamepad1.dpad_down) {
-                x = -1.0;
+                x = -1.;
             }
 
             if (gamepad1.dpad_left) {
@@ -60,10 +61,16 @@ public class AngTeleOp3 extends LinearOpMode {
                 slowdown -= 0.5;
             }
 
-            robot.motor3.setPower(frontLeftPower * throttle_control * slowdown);
-            robot.motor4.setPower(backLeftPower * throttle_control * slowdown);
-            robot.motor1.setPower(frontRightPower * throttle_control * slowdown);
-            robot.motor2.setPower(backRightPower * throttle_control * slowdown);
+            //robot.motor2.setPower(x * throttle_control * slowdown);
+            //robot.motor1.setPower(x * throttle_control * slowdown);
+            //robot.motor4.setPower(x * throttle_control * slowdown);
+            //robot.motor3.setPower(-x * throttle_control * slowdown);
+
+
+            robot.motor1.setPower(frontLeftPower * throttle_control * slowdown);
+            robot.motor2.setPower(backLeftPower * throttle_control * slowdown);
+            robot.motor4.setPower(frontRightPower * throttle_control * slowdown);
+            robot.motor3.setPower(backRightPower * throttle_control * slowdown);
 
             if (gamepad2.right_bumper) {
                 slowdown1 = 0.5;

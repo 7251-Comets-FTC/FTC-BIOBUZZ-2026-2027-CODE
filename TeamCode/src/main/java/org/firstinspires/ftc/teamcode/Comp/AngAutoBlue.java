@@ -78,9 +78,9 @@ public class AngAutoBlue extends LinearOpMode {
 //      THIS IS WHAT IS NEEDED TO MOVE THE ROBOT ITSELF, DO NOT MODIFY ANY OF THE OTHER CODE UNLESS ADDING A MOTOR OR SERVO.
 //      I REPEAT DO NOT MODIFY UNLESS NEEDED, ONLY MODIFY THE VALUES IN THIS PART OF THE CODE.
 //        armLiftUp(0.3, -10, 15);
-        linearDrive(0.3, 300, 0.3, 100, 3);
+        linearDrive(0.3, -450, 0.3, -350, 3);
 
-        strafeDrive(0.3, 55, 3);
+        strafeDrive(0.3, -120, 3);
 //        turnDrive(0, 0, 1, -1000, 3);
 //        strafeDrive(0.2, 20, 3);
 //        turnDrive(0, 0, 1, -1000, 3);
@@ -176,9 +176,9 @@ public class AngAutoBlue extends LinearOpMode {
         newMotor5Target = motorArm.getCurrentPosition() + (int) (target);
 
 
-        newMotor2Target = motorBackRight.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
-        newMotor1Target = motorBackLeft.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
-        newMotor3Target = motorFrontLeft.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
+        newMotor3Target = motorBackRight.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
+        newMotor2Target = motorBackLeft.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
+        newMotor1Target = motorFrontLeft.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
         newMotor4Target = motorFrontRight.getCurrentPosition() + (int) (target2 * COUNTS_PER_INCH / 4);
 
         // Ensure that the opmode is still active
@@ -190,9 +190,9 @@ public class AngAutoBlue extends LinearOpMode {
             motorArm.setPower(armPower);
 
 
-            motorBackLeft.setTargetPosition(newMotor1Target);
-            motorBackRight.setTargetPosition(newMotor2Target);
-            motorFrontLeft.setTargetPosition(newMotor3Target);
+            motorBackLeft.setTargetPosition(newMotor2Target);
+            motorBackRight.setTargetPosition(newMotor3Target);
+            motorFrontLeft.setTargetPosition(newMotor1Target);
             motorFrontRight.setTargetPosition(newMotor4Target);
 
 
@@ -208,17 +208,17 @@ public class AngAutoBlue extends LinearOpMode {
 
             frontLeftPower = speed2;
             frontRightPower = speed2 * -1;
-            backLeftPower = speed2 * -1;
-            backRightPower = speed2;
+            backLeftPower = speed2;
+            backRightPower = speed2 * -1;
 
             armPower = speed;
             motorArm.setPower(armPower);
 
 
-            motorBackLeft.setPower(frontLeftPower);
-            motorBackRight.setPower(frontRightPower);
-            motorFrontLeft.setPower(backLeftPower);
-            motorFrontRight.setPower(backRightPower);
+            motorBackLeft.setPower(backLeftPower);
+            motorBackRight.setPower(backRightPower);
+            motorFrontLeft.setPower(frontLeftPower);
+            motorFrontRight.setPower(frontRightPower);
 
             while (opModeIsActive() &&
                     (motorBackLeft.isBusy() && motorBackRight.isBusy()) && (motorFrontLeft.isBusy() && motorFrontRight.isBusy()) && (motorArm.isBusy())) {
@@ -268,18 +268,18 @@ public class AngAutoBlue extends LinearOpMode {
 //        newMotor5Target = motorArm.getCurrentPosition() + (int) (target2);
 
 
-        newMotor2Target = motorBackRight.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
-        newMotor1Target = motorBackLeft.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
-        newMotor3Target = motorFrontLeft.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
+        newMotor3Target = motorBackRight.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
+        newMotor2Target = motorBackLeft.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
+        newMotor1Target = motorFrontLeft.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
         newMotor4Target = motorFrontRight.getCurrentPosition() + (int) (target * COUNTS_PER_INCH / 4);
 
         // Ensure that the opmode is still active
         if (opModeIsActive()) {
 
-            motorBackLeft.setTargetPosition(newMotor1Target);
-            motorBackRight.setTargetPosition(-1 * newMotor2Target);
-            motorFrontLeft.setTargetPosition(-1 * newMotor3Target);
-            motorFrontRight.setTargetPosition(newMotor4Target);
+            motorBackLeft.setTargetPosition(newMotor2Target);
+            motorBackRight.setTargetPosition(-1 * newMotor3Target);
+            motorFrontLeft.setTargetPosition(newMotor1Target);
+            motorFrontRight.setTargetPosition(-1 * newMotor4Target);
             //motorArm.setTargetPosition(newMotor5Target);
 
 
@@ -304,10 +304,10 @@ public class AngAutoBlue extends LinearOpMode {
             // armPower = speed2;
             //motorArm.setPower((armPower));
 
-            motorBackLeft.setPower(frontLeftPower);
-            motorBackRight.setPower(frontRightPower);
-            motorFrontLeft.setPower(backLeftPower);
-            motorFrontRight.setPower(backRightPower);
+            motorBackLeft.setPower(backLeftPower);
+            motorBackRight.setPower(backRightPower);
+            motorFrontLeft.setPower(frontLeftPower);
+            motorFrontRight.setPower(frontRightPower);
 
 
             while (opModeIsActive() &&

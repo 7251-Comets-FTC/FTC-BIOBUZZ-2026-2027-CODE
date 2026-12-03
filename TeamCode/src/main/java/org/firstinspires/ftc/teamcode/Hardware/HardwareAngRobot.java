@@ -30,10 +30,10 @@ public class HardwareAngRobot {
 
     public void init() {
         /* Wheels (1150 RPM Motors) */
-        motor1 = myOpMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
-        motor2 = myOpMode.hardwareMap.get(DcMotor.class, "backRightMotor");
-        motor3 = myOpMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
-        motor4 = myOpMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
+        motor1 = myOpMode.hardwareMap.get(DcMotor.class, "frontLeftMotor");
+        motor2 = myOpMode.hardwareMap.get(DcMotor.class, "backLeftMotor");
+        motor3 = myOpMode.hardwareMap.get(DcMotor.class, "backRightMotor");
+        motor4 = myOpMode.hardwareMap.get(DcMotor.class, "frontRightMotor");
         // Launching Mech (6000 RPM Motors and One 360 Speed Servo) //
         motor5 = myOpMode.hardwareMap.get(DcMotor.class, "intakemechback");
         motor6 = myOpMode.hardwareMap.get(DcMotor.class, "intakemechfoward");
@@ -50,7 +50,6 @@ public class HardwareAngRobot {
 
         motor1.setDirection(DcMotor.Direction.REVERSE);
         motor2.setDirection(DcMotor.Direction.REVERSE);
-
         motor1.setPower(0); //
         motor2.setPower(0); //
         motor3.setPower(0); //
